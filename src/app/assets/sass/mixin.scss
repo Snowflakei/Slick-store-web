@@ -1,0 +1,38 @@
+@mixin title($color, $font-weight) {
+    font-size: clamp(45px, 9vw, 98px);
+    color: $color;
+    font-weight: $font-weight;
+}
+@mixin content($color, $font-weight) {
+    font-size: clamp(30px, 9vw, 45px);
+    color: $color;
+    font-weight: $font-weight;
+}
+@mixin li($color, $font-weight) {
+    font-size: clamp(18px, 9vw, 24px);
+    color: $color;
+    font-weight: $font-weight;
+}
+
+@mixin text($color, $font-weight) {
+    font-size: clamp(14px, 9vw, 18px);
+    color: $color;
+    font-weight: $font-weight;
+}
+@mixin btn($background-color, $color, $font-weight, $padding, $border-color, $border-radius) {
+    background-color: $background-color;
+    color: $color;
+    font-size: 28px;
+    font-weight: $font-weight;
+    padding: $padding;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    transition: $tr;
+    cursor: pointer;
+    &:hover {
+        background-color: $background-color;
+        color: $color;
+    }
+
+}
+

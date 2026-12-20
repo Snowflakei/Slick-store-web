@@ -1,0 +1,127 @@
+@import '../../../assets/sass/mixin.scss';
+@import '../../../assets/sass/veriables.scss';
+
+.intro {
+    padding: 150px 0 80px;
+    position: relative;
+    overflow: hidden;
+    &::before {
+        content: '';
+        position: absolute;
+        width: 57%;
+        height: 100%;
+        right: 0;
+        top: 0;
+        z-index: -1;
+        background: $gradient;
+        @media (max-width: 992px) {
+            width: 100%;
+            height: 63%;
+            top: 0;
+            bottom: 0;
+        }
+        @media (max-width: 480px) {
+            height: 55%;
+        }
+    }
+
+    &__content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        @media (max-width: 992px) {
+            flex-direction: column-reverse;
+            text-align: center;
+            gap: 60px;
+        }
+        @media (max-width: 480px) {
+            gap: 150px;
+        }
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 32px;
+        width: 42%;
+        position: relative;
+        z-index: 2;
+
+        @media (max-width: 992px) {
+            width: 100%;
+            align-items: center;
+        }
+    }
+
+    &__title {
+        @include title($black, 600);
+        max-width: 660px;
+    }
+
+    &__text {
+        @include text($black, 400);
+        max-width: 400px;
+        text-transform: capitalize;
+    }
+
+    &__btn {
+        @include btn($black, $white, 600, 22px 50px, $black, 0);
+        transition: background-color 0.3s ease, color 0.3s ease;
+        cursor: pointer;
+
+        &:hover {
+            background-color: transparent;
+            color: $black;
+        }
+    }
+
+    &__product {
+        width: 58%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        @media (max-width: 992px) {
+            width: 100%;
+        }
+        &::before {
+            content: 'ultimate';
+            font-size: clamp(90px, 13vw, 150px);
+            font-weight: 800;
+            line-height: 1;
+            position: absolute;
+            text-transform: uppercase;
+            top: 50%;
+            left: 0;
+            transform: translate(-40%, -50%) rotate(-90deg);
+            z-index: -1;
+            color: $white;
+            white-space: nowrap;
+        }
+
+        &__image {
+            max-width: 620px;
+            width: 100%;
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+                object-fit: contain;
+            }
+        }
+
+        &__descr {
+            text-align: center;
+            h2 {
+                @include content($black, 500);
+                margin-bottom: 6px;
+            }
+
+            p {
+                @include text(rgba(0, 0, 0, 0.5), 500);
+            }
+        }
+    }
+}

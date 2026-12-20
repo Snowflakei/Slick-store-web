@@ -1,0 +1,84 @@
+@import '../../../assets/sass/mixin.scss';
+@import '../../../assets/sass/veriables.scss';
+
+.header {
+    padding: 40px 0 0 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    &__nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__site-logo {
+        @include content($black, 800);
+        font-family: $font2;
+    }
+
+    &__list {
+        display: flex;
+        gap: 59px;
+
+        @media (max-width: 998px) {
+            display: none;
+        }
+    }
+
+    &__item {
+        @include li($black, 400);
+    }
+
+    &__action {
+        display: flex;
+        align-items: center;
+        gap: 49px;
+        @media (max-width: 576px) {
+            gap: 24px;
+        }
+    }
+
+    &__search, &__cart {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+
+        img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+    }
+
+    &__menu {
+        display: none;
+        gap: 15px;
+        flex-direction: column;
+        align-items: flex-end;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        @media (max-width: 998px) {
+            display: flex;
+        }
+
+        &::before, &::after {
+            content: '';
+            background-color: $black;
+            border-radius: 100px;
+            padding: 1px;
+            border: 1px solid $black;
+        }
+
+        &::before {
+            width: 28px;
+        }
+
+        &::after {
+            width: 17px;
+        }
+    }
+}

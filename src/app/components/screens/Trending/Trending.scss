@@ -1,0 +1,106 @@
+@import '../../../assets/sass/mixin.scss';
+@import '../../../assets/sass/veriables.scss';
+
+.trending {
+    padding: 100px 0;
+
+    &__content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 80px;
+        @media (max-width: 992px) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 40px;
+        }
+        &__info {
+            flex: 1;
+            min-width: 300px; 
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            gap: 16px;
+            h4 {
+                @include li($black, 500);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                white-space: nowrap;
+                gap: 22px;
+                &::before {
+                   content: '';
+                   width: 47px;
+                   border-radius: 100px;
+                   height: 2px;
+                   color: $black;
+                   background-color: $black; 
+                }
+            }
+            h3 {
+                @include content($black, 500)
+            }
+            p {
+                @include text(#000000BF, 500); 
+                text-transform: capitalize;
+            }
+            button {
+                @include btn($black, $white, 600, 17px 48px, $black, 0);
+                &:hover {
+                    background-color: transparent;
+                    color: $black;
+                }
+            }
+        }
+
+        &__products {
+            flex: 3;
+            min-width: 0;
+            width: 100%;
+        }
+
+        &__product-image {
+            height: 220px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            img {
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: contain;
+            }
+        }
+        .swiper-slide {
+            border: $border;
+            border-radius: 15px;
+        }
+        &__product {
+            padding: 30px ;
+            &__bottom {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-top: 12px;
+                p {
+                    @include text($black, 500);
+                    font-family: $font2;
+                }
+                a {
+                    padding: 15px;
+                    border-radius: 50%;
+                    background-color: $black;
+                    color: $white;
+                    width: 20px;
+                    height: 20px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    span {
+                        transform: rotate(-45deg);
+                    }
+                }
+            }
+        }
+    }
+}
