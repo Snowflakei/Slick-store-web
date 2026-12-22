@@ -1,0 +1,116 @@
+@import '../../../assets/sass/mixin.scss';
+@import '../../../assets/sass/veriables.scss';
+
+.slick {
+    padding: 150px 0 100px;
+
+    &__content {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 40px;
+        border-radius: 20px;
+        background-color: $pink;
+        overflow: hidden;
+        min-height: 587px;
+        &::before {
+            content: 'slick';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            z-index: 0;
+            font-family: $font2;
+            font-size: clamp(100px, 35vw, 400px);
+            font-weight: 900;
+            line-height: 0.8;
+            text-transform: capitalize;
+            color: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+            user-select: none;
+        }
+        &__image,&__info {
+            z-index: 1;
+        }
+        &__image {
+            width: 60%;
+            position: absolute;
+            overflow: visible;
+            left: 0;
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+                object-fit: contain;
+            }
+        }
+
+        &__info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+            width: 40%;
+            h2 {
+                @include content($white, 500);
+                margin: 0;
+                max-width: 310px;
+                font-family: $font2;
+            }
+
+            p {
+                @include li($white, 500);
+                margin: 0;
+                max-width: 500px;
+                font-family: $font2;
+            }
+
+            button {
+                @include btn($white, $pink, 700, 16px 57px, $pink, 0);
+                font-family: $font2;
+                cursor: pointer;
+
+                &:hover {
+                    background-color: transparent;
+                    color: $white;
+                    border-color: $white;
+                }
+            }
+
+            &__images {
+                display: flex;
+                gap: 16px;
+
+                .pagination__image {
+                    flex: 0 0 71px;
+                    width: 71px;
+                    height: 71px;
+                    padding: 4px;
+                    border-radius: 8px;
+                    background-color: $white;
+                    overflow: hidden;
+                }
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    display: block;
+                    object-fit: contain;
+                    transform: rotate(-15deg);
+                }
+            }
+        }
+
+        @media (max-width: 992px) {
+            &__image,
+            &__info {
+                width: 100%;
+            }
+            &__info {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+    }
+}

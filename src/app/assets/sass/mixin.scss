@@ -19,6 +19,11 @@
     color: $color;
     font-weight: $font-weight;
 }
+@mixin litext($color, $font-weight) {
+    font-size: clamp(12px, 9vw, 14px);
+    color: $color;
+    font-weight: $font-weight;
+}
 @mixin btn($background-color, $color, $font-weight, $padding, $border-color, $border-radius) {
     background-color: $background-color;
     color: $color;

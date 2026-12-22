@@ -1,7 +1,9 @@
 import '../Trending/Trending.scss';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay } from 'swiper/modules';
+import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
 import Sneakers1 from '../../../assets/image/Trending/BlackSneakers.png';
 import Sneakers2 from '../../../assets/image/Trending/SportSneakers.png';
@@ -28,9 +30,17 @@ export default function Trending() {
           </div>
 
           <div className="trending__content__products">
+            <button
+              type="button"
+              className="trending__prev"
+              aria-label="Previous slide"
+            >
+              ‹
+            </button>
+
             <Swiper
               className="trending__content__swiper"
-              modules={[Autoplay]}
+              modules={[Autoplay, Navigation, Pagination]}
               spaceBetween={24}
               slidesPerView={1}
               loop={true}
@@ -38,10 +48,19 @@ export default function Trending() {
                 delay: 2500,
                 disableOnInteraction: false,
               }}
+              navigation={{
+                prevEl: '.trending__prev',
+                nextEl: '.trending__next',
+              }}
+              pagination={{
+                el: '.trending__pagination',
+                clickable: true,
+              }}
               breakpoints={{
-                576: { slidesPerView: 2, spaceBetween: 30 },
-                992: { slidesPerView: 3, spaceBetween: 40 },
-                1200: { slidesPerView: 3, spaceBetween: 67 },
+                576: { slidesPerView: 1, spaceBetween: 24 },
+                768: { slidesPerView: 2, spaceBetween: 30 },
+                1200: { slidesPerView: 2, spaceBetween: 35 },
+                1400: { slidesPerView: 3, spaceBetween: 67 },
               }}
             >
               {products.map((item) => (
@@ -59,6 +78,16 @@ export default function Trending() {
                 </SwiperSlide>
               ))}
             </Swiper>
+
+            <button
+              type="button"
+              className="trending__next"
+              aria-label="Next slide"
+            >
+              ›
+            </button>
+
+            <div className="trending__pagination" />
           </div>
         </div>
       </div>

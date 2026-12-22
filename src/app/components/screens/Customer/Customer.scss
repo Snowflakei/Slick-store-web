@@ -1,0 +1,128 @@
+@import '../../../assets/sass/mixin.scss';
+@import '../../../assets/sass/veriables.scss';
+
+.customer {
+    padding: 90px 0;
+    &__header {
+        display: flex;
+        padding-bottom: 100px;
+        justify-content: center;
+        h2 {
+            @include content($black, 600);
+            font-family: $font2;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            &::before,
+            &::after {
+                content: '';
+                width: 28px;
+                height: 2px;
+                background-color: $black;
+                border-radius: 999px;
+                @media (max-width: 580px) {
+                    display: none;
+                }
+            }
+        }
+    }
+    &__swiper {
+        padding: 12px 4px 18px;
+    }
+
+    .swiper-slide {
+        height: auto;
+        display: flex;
+    }
+
+    &__card {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        width: 100%;
+        padding: 32px;
+        border: $border;
+        border-radius: 25px;
+        background-color: $light-gray;
+        &__avatar {
+            flex: 0 0 150px;
+            width: 150px;
+            height: 140px;
+            border-radius: 10px;
+            overflow: hidden;
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+        }
+
+        &__info {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            h3 {
+                @include li($black, 500);
+                margin: 0;
+            }
+
+            p {
+                @include text(rgba(0, 0, 0, 0.75), 400);
+                margin: 0;
+            }
+        }
+
+        &__stars {
+            color: #ffb800;
+            font-size: 15px;
+            letter-spacing: 3px;
+            line-height: 1;
+        }
+    }
+
+    &__pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 28px;
+
+        .swiper-pagination-bullet {
+            width: 8px;
+            height: 8px;
+            margin: 0 !important;
+            border-radius: 50%;
+            background-color: #333333;
+            opacity: 0.35;
+            cursor: pointer;
+
+            &-active {
+                width: 10px;
+                height: 10px;
+                opacity: 1;
+            }
+        }
+    }
+}
+
+@media (max-width: 640px) {
+    .customer {
+        padding: 64px 0;
+        &__header h2 {
+            white-space: nowrap;
+        }
+        &__card {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px;
+            &__avatar {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+}
